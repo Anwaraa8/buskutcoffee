@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="so">
+<head>
+  <title>Cafe busjut — Coffee Shop</title>
+  <style>
+    :root{
+      --bg:#0f1724; /* deep navy */
+      --card:#0b1220;
+      --muted:#9aa6b2;
+      --accent:#d97706; /* warm coffee amber */
+      --glass: rgba(255,255,255,0.04);
+      --radius:16px;
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;padding:0; font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: linear-gradient(180deg,#07101a 0%, #0b1520 60%); color:#e6eef6;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; line-height:1.4;
+    }
+
+    /* container */
+    .wrap{max-width:var(--maxw); margin:32px auto; padding:24px}
+
+    /* header */
+    header{display:flex;align-items:center;justify-content:space-between; gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#ffb86b);display:flex;align-items:center;justify-content:center;font-weight:700;color:#07101a}
+    .brand h1{margin:0;font-size:18px}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px}
+    nav a:hover{color:#fff;background:var(--glass)}
+
+    .cta{background:linear-gradient(90deg,var(--accent),#ffb86b);color:#07101a;padding:10px 14px;border-radius:12px;font-weight:700;text-decoration:none}
+
+    /* hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;margin-top:24px;align-items:center}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent); padding:28px;border-radius:20px;backdrop-filter:blur(6px)}
+    .eyebrow{display:inline-block;background:rgba(255,255,255,0.04);padding:6px 10px;border-radius:999px;color:var(--muted);font-weight:600;font-size:12px}
+    h2{margin:12px 0 8px;font-size:32px;line-height:1.02}
+    p.lead{color:var(--muted);margin:0 0 18px}
+
+    .stats{display:flex;gap:12px}
+    .stat{background:var(--card);padding:12px;border-radius:12px;text-align:center;min-width:92px}
+    .stat strong{display:block;font-size:18px}
+    .stat span{font-size:12px;color:var(--muted)}
+
+    .hero-right{position:relative}
+    .hero-img{width:100%;border-radius:18px;height:340px;overflow:hidden}
+    .hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* menu */
+    .section{margin-top:34px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .menu-card{background:var(--card);padding:16px;border-radius:14px}
+    .menu-card img{width:100%;height:160px;object-fit:cover;border-radius:10px}
+    .menu-card h3{margin:10px 0 6px}
+    .price{color:var(--accent);font-weight:700}
+
+    /* gallery */
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .gallery img{width:100%;height:160px;object-fit:cover;border-radius:10px;cursor:pointer;display:block}
+
+    /* footer/contact */
+    footer{margin-top:36px;padding:20px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent)}
+    .footer-grid{display:grid;grid-template-columns:1fr 280px;gap:20px;align-items:start}
+    form{display:flex;flex-direction:column;gap:10px}
+    input,textarea{padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    button[type=submit]{padding:12px;border-radius:10px;border:0;background:linear-gradient(90deg,var(--accent),#ffb86b);font-weight:700}
+
+    /* small screens */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .cards{grid-template-columns:repeat(2,1fr)}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      nav{display:none}
+    }
+    @media (max-width:520px){
+      .cards{grid-template-columns:1fr}
+    }
+
+    /* utilities */
+    .muted{color:var(--muted)}
+    .center{display:flex;align-items:center;gap:12px}
+
+    /* modal */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);z-index:70}
+    .modal.open{display:flex}
+    .modal .box{max-width:90%;max-height:90%;border-radius:12px;overflow:hidden}
+    .modal img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+
+    /* small animation */
+    .fade-up{transform:translateY(8px);opacity:0;animation:fadeup .6s forwards}
+    @keyframes fadeup{to{transform:none;opacity:1}}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">CL</div>
+        <div>
+          <h1>Cafe buskut</h1>
+          <p class="muted">Kafeegaaga nolosha ayuu kadhigaa mid macaan</p>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#about">About</a>
+        <a href="#menu">Menu</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+        <a class="cta" href="#booking">Reserve</a>
+      </nav>
+
+      <div class="mobile-actions">
+        <button id="mobileMenuBtn" aria-label="Menu">☰</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-card">
+          <span class="eyebrow">Open daily • 7am — 10pm</span>
+          <h2 class="fade-up">buskut coffee</h2>
+          <p class="lead">Ku raaxayso qaxwada gacanta lagu farsameeyo, keegyo cusub iyo jawi diiran oo saaxiibtinimo leh. Waxaan ku siinaynaa khibrad dhadhan leh oo maskaxda dejisa.</p>
+
+          <div class="stats">
+            <div class="stat">
+              <strong>120+</strong>
+              <span>Boosashii la iibiyey</span>
+            </div>
+            <div class="stat">
+              <strong>45</strong>
+              <span>Shay cusub bishii</span>
+            </div>
+            <div class="stat">
+              <strong>4.9</strong>
+              <span>Qiimeyn Google</span>
+            </div>
+          </div>
+
+          <div style="margin-top:18px;display:flex;gap:10px">
+            <a class="cta" href="#menu">Eeg Menu</a>
+            <a style="padding:10px 14px;border-radius:12px;background:transparent;border:1px solid rgba(255,255,255,0.05);text-decoration:none;color:var(--muted)" href="#contact">Nagala Soo Xiriir</a>
+          </div>
+        </div>
+
+        <aside class="hero-right">
+          <div class="hero-img">
+            <img alt="cup of coffee" src="https://images.unsplash.com/photo-1511920170033-f8396924c348?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=6b8f7b6f4f6af6b2e3f2a5b0f8c1d1a0">
+          </div>
+        </aside>
+      </section>
+
+      <section id="menu" class="section">
+        <h3>Our Menu</h3>
+        <p class="muted">Xulashada ugu fiican ee qaxwaha, cappuccino, latte iyo macmacaanka guriga laga sameeyo.</p>
+
+        <div class="cards">
+          <article class="menu-card fade-up">
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=2d092b4b6a0a1d9f3b3f7b6e2f9a0b2a" alt="espresso">
+            <h3>Espresso single <span class="price">$2.50</span></h3>
+            <p class="muted">Xarunta xoogga leh ee espresso-ga, keena dhadhanka ugu saxsan.</p>
+          </article>
+
+          <article class="menu-card fade-up">
+            <img src="https://images.unsplash.com/photo-1520848315518-9c336a5f0c3b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=0b6b3f3f7d9c1b2a3f6e7c8d9a0b1c2d" alt="latte art">
+            <h3>Latte Art <span class="price">$4.50</span></h3>
+            <p class="muted">Latte leh milk microfoam iyo naqshad qurux badan.</p>
+          </article>
+
+          <article class="menu-card fade-up">
+            <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=1a2b3c4d5e6f7g8h9i0jklmnopqr" alt="croissant">
+            <h3>Fresh Croissant <span class="price">$3.00</span></h3>
+            <p class="muted">Qajaar ka samaysan dub oog ah oo cusub subax kasta.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="gallery" class="section">
+        <h3>orders</h3>
+        <p class="muted">Sawirro muujinaya jawigeena iyo macmacaanka aan diyaarinno.</p>
+        <div class="gallery" id="galleryGrid">
+          <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=7a6b5c4d3e2f1g0h9i8j7k6l5m4n3o2p" alt="gallery1">
+          <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=3b2c1d0e9f8a7b6c5d4e3f2a1b0c9d8e" alt="gallery2">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=6c5b4a3d2e1f0a9b8c7d6e5f4a3b2c1d" alt="gallery3">
+          <img src="https://images.unsplash.com/photo-1481833761820-0509d3217039?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=2a3b4c5d6e7f8g9h0i1j2k3l4m5n6o7p" alt="gallery4">
+        </div>
+      </section>
+
+      <section id="contact" class="section">
+        <h3>Contact & Booking</h3>
+        <div class="footer-grid">
+          <div>
+            <p class="muted">Waxaad noo soo qori kartaa message ama waxaad nagu wici kartaa si aad boos uga dhigato.</p>
+            <p><strong>Address:</strong> Waddada Makhaayadaha 12, Magaalada</p>
+            <p><strong>Phone:</strong> +79151873200</p>
+            <p><strong>Email:</strong> hello@cafejawi.com</p>
+          </div>
+
+          <div>
+            <form id="contactForm">
+              <input type="text" id="name" placeholder="Magacaaga" required>
+              <input type="email" id="email" placeholder="Email" required>
+              <textarea id="message" rows="4" placeholder="Fariin / Taariikh iyo Saacada booking" required></textarea>
+              <button type="submit">Dir Fariinta</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <div>
+            <strong>Cafe Libaax</strong>
+            <div class="muted">© " + new Date().getFullYear() + " Cafe Libaax — All rights reserved</div>
+          </div>
+          <div class="muted">Designed with ☕ and ❤️</div>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- image modal -->
+  <div id="imgModal" class="modal" role="dialog" aria-hidden="true">
+    <div class="box"><img id="modalImg" alt="enlarged"></div>
+  </div>
+
+  <script>
+    // Mobile menu (simple toggle) — progressive enhancement
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    mobileBtn && mobileBtn.addEventListener('click', ()=>{
+      const nav = document.querySelector('nav');
+      if(!nav) return;
+      nav.style.display = (nav.style.display === 'flex') ? 'none' : 'flex';
+    });
+
+    // Gallery modal
+    const gallery = document.getElementById('galleryGrid');
+    const modal = document.getElementById('imgModal');
+    const modalImg = document.getElementById('modalImg');
+    gallery && gallery.addEventListener('click', e=>{
+      const t = e.target;
+      if(t.tagName !== 'IMG') return;
+      modalImg.src = t.src;
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden','false');
+    });
+    modal && modal.addEventListener('click', ()=>{
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden','true');
+      modalImg.src = '';
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        const href = this.getAttribute('href');
+        if(href === '#') return;
+        const el = document.querySelector(href);
+        if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth',block:'start'}); }
+      });
+    });
+
+    // Contact form fake submit with simple validation
+    const form = document.getElementById('contactForm');
+    form && form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name||!email||!message){ alert('Fadlan buuxi dhammaan meelaha.'); return; }
+      // here you would POST to your backend. For demo we show a success message.
+      alert('Mahadsanid ' + name + '! Fariintaada waan helnay, waxaan ku soo xiriiri doonaa 24 saac gudahood.');
+      form.reset();
+    });
+
+    // small accessibility: close modal with Esc
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'Escape'){
+        modal && modal.classList.remove('open');
+      }
+    });
+  </script>
+</body>
+</html>
